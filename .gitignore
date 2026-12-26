@@ -1,0 +1,34 @@
+# Local interpreters and build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+
+# Keep source data and model files out of Git. Only the fictional demo ships.
+data/
+datasets/
+outputs/
+*.csv
+!src/recommed/sample.csv
+*.tsv
+*.xls*
+*.sqlite*
+*.db
+*.parquet
+*.jsonl
+*.pkl
+*.joblib
+*.bz2
+*.zip
+*.gz

@@ -1,0 +1,24 @@
+[project]
+name = "attraction-recommender"
+version = "0.1.0"
+description = "Explainable Chinese attraction search with TF-IDF, per-term scores and source excerpts"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jieba>=0.42.1",
+    "numpy>=2.1",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.0",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+attraction-recommender = "recommed.attraction_recommender:main"
+clean-attractions = "recommed.clean_attractions:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "recommed"
