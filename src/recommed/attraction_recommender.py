@@ -185,12 +185,17 @@ def main() -> None:
         raise SystemExit(1) from exc
 
     if args.json:
+        query_terms = model.tokenize(args.interests)
+        evidence_terms = {
+            match["term"] for result in results for match in result["matched_terms"]
+        }
         print(json.dumps({
             "城市": args.city,
             "兴趣": args.interests,
             "算法": "名称和介绍的 TF-IDF + 余弦相似度",
             "景点文档数": len(model.data),
-            "匹配词": model.tokenize(args.interests),
+            "查询词": query_terms,
+            "匹配词": [term for term in dict.fromkeys(query_terms) if term in evidence_terms],
             "结果": results,
         }, ensure_ascii=False, indent=2))
     elif not results:
